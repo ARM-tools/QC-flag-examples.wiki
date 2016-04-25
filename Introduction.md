@@ -2,7 +2,9 @@
 Embedded quality control fields use bit-packing to store the results from multiple quality control tests into a single companion quality control (QC) field. The extra code required to fully utilize the companion QC fields may seem daunting at first, but is actually quite simple.
 
 # Understand the tests performed
-Each datastream describes the tests performed on the data values in the netCDF header, including the description of the bit number correlating to the test. The first step in using the companion QC field is to choose which tests to use for masking the data. This is the direct_normal_broadband and qc_direct_normal_broadband fields as they appear in the netCDF header. Each bit is described with a description attribute (i.e. qc_direct_normal_broadband:bit_1_description) describing the test associated with each bit. If a test is positive that bit will be set. 
+Each datastream describes the tests performed on the data values in the netCDF header, including the description of the bit number correlating to the test. The first step in using the companion QC field is to choose which tests to use for masking the data. 
+
+For example, this is the direct_normal_broadband and qc_direct_normal_broadband fields as they appear in the netCDF header. Each bit is described with a description attribute (i.e. qc_direct_normal_broadband:bit_1_description) describing the test associated with each bit. If a value meets the test criteria, that bit will be set. 
 
     float direct_normal_broadband(time) ;
       direct_normal_broadband:long_name = "Direct Normal Broadband Irradiance broadband scale applied" ;
@@ -29,5 +31,5 @@ Each datastream describes the tests performed on the data values in the netCDF h
       qc_direct_normal_broadband:bit_6_description = "solar_zenith_angle > 84" ;
       qc_direct_normal_broadband:bit_6_assessment = "Indeterminate" ;
 
-To use the tests decide which tests are relevant to the analysis and are to be used for masking data from analysis. For this example all tests with an assessment of "Bad" will be chosen. The bits used are [1, 2, 3, 4, 5]. Bit 6 is described as "Indeterminate" and will not be part of the mask applied to the data.
+To use the tests decide which tests are relevant to the analysis and are to be used for masking data from analysis. For this example, all tests with an assessment of "Bad" could be chosen. The bits used would then be [1, 2, 3, 4, 5]. Bit 6 is described as "Indeterminate" and would not be part of the mask applied to the data.
 
