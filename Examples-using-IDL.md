@@ -28,7 +28,7 @@ To use the tests decide which tests are relevent to the analysis and are to be u
     ; Create an array of tests to use in the mask to exclude values
     tests = [1, 2, 3, 4, 5] 
 
-    ; Create a single integer summarizing all the 'tests' of interest from the 'tests' array
+    ; Create a single integer summarizing all the tests of interest from the 'tests' array
     ;  For the tests value defined mask is equal to 31.
     mask = TOTAL(ISHFT(1L,tests-1), /PRESERVE_TYPE) 
 
