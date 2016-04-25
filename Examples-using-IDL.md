@@ -26,6 +26,7 @@
 To use the tests decide which tests are relevent to the analysis and are to be used for masking data from analysis. For this example all tests with an assessment of "Bad" will be chosen. The bits used are [1, 2, 3, 4, 5]. Bit 6 is described as "Indeterminate" and will not be part of the mask applied to the data.
 
 
-`tests = [1, 2, 3, 4, 5]`
-`mask = TOTAL(ISHFT(1L,tests-1), /PRESERVE_TYPE)`
-`Index = WHERE(qcvar AND mask, /NULL)`
+    tests = [1, 2, 3, 4, 5] ; Array of tests to search for
+    mask = TOTAL(ISHFT(1L,tests-1), /PRESERVE_TYPE) ; A single integer representing all the 'tests' of interest
+    index = WHERE(qc_direct_normal_broadband AND mask, /NULL) ; Array of indexes where at leat one of the 'tests' have been set as true
+    direct_normal_broadband[index] = !Values.F_NAN ; Setting data values where the tests 1, 2, 3, 4, or 5 have been tripped to IEEE Not A Number value to exclude from further analysis
