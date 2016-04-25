@@ -25,8 +25,15 @@
 
 To use the tests decide which tests are relevent to the analysis and are to be used for masking data from analysis. For this example all tests with an assessment of "Bad" will be chosen. The bits used are [1, 2, 3, 4, 5]. Bit 6 is described as "Indeterminate" and will not be part of the mask applied to the data.
 
-
-    tests = [1, 2, 3, 4, 5] ; Array of tests to search for
-    mask = TOTAL(ISHFT(1L,tests-1), /PRESERVE_TYPE) ; A single integer representing all the 'tests' of interest
-    index = WHERE(qc_direct_normal_broadband AND mask, /NULL) ; Array of indexes where at leat one of the 'tests' have been set as true
-    direct_normal_broadband[index] = !Values.F_NAN ; Setting data values where the tests 1, 2, 3, 4, or 5 have been tripped to IEEE Not A Number value to exclude from further analysis
+    ; Create an array of tests to use in the mask to exclude values
+    tests = [1, 2, 3, 4, 5] 
+    ; Create a single integer summarizing all the 'tests' of interest from the 'tests' array
+    mask = TOTAL(ISHFT(1L,tests-1), /PRESERVE_TYPE) 
+    ; Search the companion QC field for at least one of the tests to be tripped
+    ; The result of the search is an array of indexes where at leat one of the 'tests' have been set as true.
+    ; If none of the tests were tripped a single !NULL value is retuned
+    index = WHERE(qc_direct_normal_broadband AND mask, /NULL)
+    ; Replace direct normal broadband data values where the companion QC filed indicated a test was tripped 
+    ;  to the IEEE Not A Number value to exclude from further analysis. If index is equal !NULL the data array
+    ;  is unchanged.
+    direct_normal_broadband[index] = !Values.F_NAN  
