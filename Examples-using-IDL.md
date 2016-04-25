@@ -48,10 +48,12 @@ To further explain the results, assume the data and companion QC fields are ten 
     direct_normal_broadband = [10, 9, -1, -0.1, 11, 20, 50, 110, 12200, 134]
     qc_direct_normal_broadband = [16, 16, 3, 1, 0, 0, 0, 0, 4, 32]
 
-Using the tests = [2, 3, 5] array
+To apply the mask for bits 2, 3, and 5
 
+    > tests = [2, 3, 5]
     > print, mask
     > 22 
+    > index = WHERE(qc_direct_normal_broadband AND mask, /NULL)
     > print, index
     > [0, 1, 2, 8]
 
@@ -60,7 +62,9 @@ Apply the mask to the direct normal broadband data
     > direct_normal_broadband[index] = !Values.F_NAN
     > print, direct_normal_broadband
     > [NaN, NaN, NaN, -0.1, 11.0, 20.0, 50.0, 110.0, NaN, 134.0]
-    
+
+If a different set of tests were desired the only part that needs to change is 'tests' the rest of the code is independend on datastream of analysis. This will also work with multi-dimensional data variables.
+
     
 
     
