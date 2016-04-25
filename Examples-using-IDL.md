@@ -26,6 +26,6 @@
 To use the tests decide which tests are relevent to the analysis and are to be used for masking data from analysis. For this example all tests with an assessment of "Bad" will be chosen. The bits used are [1, 2, 3, 4, 5]. Bit 6 is described as "Indeterminate" and will not be part of the mask applied to the data.
 
 
-tests = [1, 2, 3, 4, 5]
-mask = TOTAL(ISHFT(1L,tests-1), /PRESERVE_TYPE)
-Index = WHERE(qcvar AND mask, /NULL)
+`tests = [1, 2, 3, 4, 5]`
+`mask = TOTAL(ISHFT(1L,tests-1), /PRESERVE_TYPE)`
+`Index = WHERE(qcvar AND mask, /NULL)`
