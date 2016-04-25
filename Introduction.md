@@ -31,5 +31,5 @@ For example, this is the direct_normal_broadband and qc_direct_normal_broadband 
       qc_direct_normal_broadband:bit_6_description = "solar_zenith_angle > 84" ;
       qc_direct_normal_broadband:bit_6_assessment = "Indeterminate" ;
 
-To use the tests decide which tests are relevant to the analysis and are to be used for masking data from analysis. For this example, all tests with an assessment of "Bad" could be chosen. The bits used would then be [1, 2, 3, 4, 5]. Bit 6 is described as "Indeterminate" and would not be part of the mask applied to the data.
+To use the tests decide which tests are relevant to the analysis and are to be used for masking data from analysis.
 
