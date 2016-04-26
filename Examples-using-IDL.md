@@ -65,7 +65,3 @@ Apply the mask to the direct normal broadband data
     > [NaN, NaN, NaN, NaN, 11.0, 20.0, 50.0, 110.0, NaN, 134.0]
 
 If a different set of tests were desired the only part that needs to change is 'tests', the rest of the code is independent of datastream or analysis. This will also work with multi-dimensional data variables.
-
-    
-
-    
