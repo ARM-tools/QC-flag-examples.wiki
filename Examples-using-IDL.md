@@ -38,7 +38,7 @@ To use the tests decide which tests are relevant to the analysis and are to be u
     ;  !NULL value is retuned.
     index = WHERE(qc_direct_normal_broadband AND mask, /NULL)
 
-    ; Replace direct normal broadband data values where the companion QC filed 
+    ; Replace direct normal broadband data values where the companion QC field 
     ;  indicated a test was tripped to the IEEE Not A Number value to exclude 
     ;  from further analysis. If index is equal !NULL the data array is unchanged.
     direct_normal_broadband[index] = !Values.F_NAN
