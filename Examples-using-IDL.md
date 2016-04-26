@@ -33,9 +33,9 @@ To use the tests decide which tests are relevant to the analysis and are to be u
     mask = TOTAL(ISHFT(1L,tests-1), /PRESERVE_TYPE) 
 
     ; Search the companion QC field for at least one of the tests to be tripped.
-    ; The result of the search is an array of indexes where at leat one of the 
-    ;  'tests' have been set as true.
-    ; If none of the tests were tripped a single !NULL value is retuned.
+    ;  The result of the search is an array of indexes where at leat one of the 
+    ;  'tests' have been set as true. If none of the tests were tripped a single 
+    ;  !NULL value is retuned.
     index = WHERE(qc_direct_normal_broadband AND mask, /NULL)
 
     ; Replace direct normal broadband data values where the companion QC filed 
@@ -64,7 +64,7 @@ Apply the mask to the direct normal broadband data
     > print, direct_normal_broadband
     > [NaN, NaN, NaN, NaN, 11.0, 20.0, 50.0, 110.0, NaN, 134.0]
 
-If a different set of tests were desired the only part that needs to change is 'tests' the rest of the code is independent of datastream or analysis. This will also work with multi-dimensional data variables.
+If a different set of tests were desired the only part that needs to change is 'tests', the rest of the code is independent of datastream or analysis. This will also work with multi-dimensional data variables.
 
     
 
