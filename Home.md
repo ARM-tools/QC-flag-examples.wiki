@@ -5,6 +5,7 @@
 * [Examples using IDL](https://github.com/ARM-tools/QC-flag-examples/wiki/Examples-using-IDL)
 * [Examples using R](https://github.com/ARM-tools/QC-flag-examples/wiki/Examples-using-R)
 * [Examples using Python 2](https://github.com/ARM-tools/QC-flag-examples/wiki/Examples-using-Python-2)
+* [Examples using Python 2 with NumPy](https://github.com/ARM-tools/QC-flag-examples/wiki/Examples-using-Python-2-with-NumPy)
 * [Examples using Python 3](https://github.com/ARM-tools/QC-flag-examples/wiki/Examples-using-Python-3)
 * [Examples using PERL](https://github.com/ARM-tools/QC-flag-examples/wiki/Examples-using-PERL)
 * [Examples using Matlab](https://github.com/ARM-tools/QC-flag-examples/wiki/Examples-using-Matlab)
