@@ -48,14 +48,15 @@ To further explain the results, assume the data and companion QC fields are ten 
     direct_normal_broadband = [10, 9, -1, -0.1, 11, 20, 50, 110, 12200, 134]
     qc_direct_normal_broadband = [16, 16, 3, 1, 0, 0, 0, 0, 4, 32]
 
-To apply the mask for bits 2, 3, and 5
+To apply the mask for bits 1, 2, 3, and 5
 
-    > tests = [2, 3, 5]
-    > print, mask
-    > 22 
+    > tests = [1, 2, 3, 5] 
+    > mask = TOTAL(ISHFT(1L,tests-1), /PRESERVE_TYPE)
+    > print, binary(mask)
+    > 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 1 1 1
     > index = WHERE(qc_direct_normal_broadband AND mask, /NULL)
     > print, index
-    > [0, 1, 2, 8]
+    > 0           1           2           3           8
 
 Apply the mask to the direct normal broadband data
 
