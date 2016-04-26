@@ -38,7 +38,7 @@ To use the tests decide which tests are relevant to the analysis and are to be u
     ;  NULL value is returned.
     index = which(bitwAnd(qc_direct_normal_broadband, mask) != 0)
 
-    ; Replace direct normal broadband data values where the companion QC filed 
+    ; Replace direct normal broadband data values where the companion QC field 
     ;  indicated a test was tripped to the IEEE Not A Number value to exclude 
     ;  from further analysis. If the index is equal NULL the data array is unchanged.
     direct_normal_broadband[index] = NaN
@@ -53,6 +53,9 @@ To apply the mask for bits 1, 2, 3 and 5
     > tests = c(1, 2, 3, 5)
     > mask = sum(bitwShiftL(1, tests-1))
     > print(intToBits(mask))
+
+Note the integer to bits function returns the binary representation from left to right vs. the standard notation of right to left.
+
     > [1] 01 01 01 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
     > index = which(bitwAnd(qc_direct_normal_broadband, mask) != 0)
     > print(index)
