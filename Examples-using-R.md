@@ -29,11 +29,11 @@ To use the tests decide which tests are relevant to the analysis and are to be u
     tests = c(1, 2, 3, 5) 
 
     # Create a single integer mask summarizing all the tests of interest from the 'tests' vector.
-    mask = sum(bitwShiftL(1, tests-1)) # mask is equal to 23 with tests = 1,2,3,5
+    mask_test = sum(bitwShiftL(1, tests-1)) # mask is equal to 23 with tests = 1,2,3,5
 
     # Search the companion QC field for at least one of the tests to be tripped, and replace 
     # those values with IEEE NaN value to exclude from further analysis. Could also use R 'NA' value.
-    direct_normal_broadband[bitwAnd(qc_direct_normal_broadband, mask) != 0] = NaN
+    direct_normal_broadband[bitwAnd(qc_direct_normal_broadband, mask_test) != 0] = NaN
 
 To further explain the results, assume the data and companion QC fields are ten element vectors and equal to the values
 
@@ -43,13 +43,15 @@ To further explain the results, assume the data and companion QC fields are ten 
 Create the mask for bits 1, 2, 3 and 5, and apply the mask to the direct normal broadband data vector.
 
     tests = c(1, 2, 3, 5)
-    mask = sum(bitwShiftL(1, tests-1))
-    print(intToBits(mask))
+    mask_test = sum(bitwShiftL(1, tests-1))
+    print(intToBits(mask_test))
     # Note the integer to bits function returns the binary representation from left to 
     #   right vs. the standard notation of right to left.
       [1] 01 01 01 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
 
-    direct_normal_broadband[bitwAnd(qc_direct_normal_broadband, mask) != 0] = NaN
+    mask = bitwAnd(qc_direct_normal_broadband, mask) != 0
+    print(mask)
+    direct_normal_broadband[mask] = NaN
     print(direct_normal_broadband)
       [1] NaN NaN NaN NaN  11  20  50 110 NaN 134
 
