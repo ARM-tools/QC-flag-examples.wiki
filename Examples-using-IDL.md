@@ -23,19 +23,18 @@
       qc_direct_normal_broadband:bit_6_description = "solar_zenith_angle > 84" ;
       qc_direct_normal_broadband:bit_6_assessment = "Indeterminate" ;
 
-To use the tests decide which tests are relevant to the analysis and are to be used for masking data from the analysis. For this example, all tests with an assessment of "Bad" are to be chosen, except for test 4 which is not in use. The bits used are [1, 2, 3, 5]. Bit 6 is described as "Indeterminate" and will not be part of the mask applied to the data.
+To use the tests decide which tests are relevant to the analysis and are to be used for masking data from the analysis. For this example, all tests with an assessment of "Bad" are chosen, except for test 4 which is not in use. The bits used are [1, 2, 3, 5]. Bit 6 is described as "Indeterminate" and will not be part of the mask applied to the data.
 
     ; Create an array of tests to use in the mask to exclude values
     tests = [1, 2, 3, 5] 
 
     ; Create a single integer summarizing all the tests of interest from the 'tests' array.
-    ;  For the tests value defined mask is equal to 23.
-    mask = TOTAL(ISHFT(1L,tests-1), /PRESERVE_TYPE) 
+    mask = TOTAL(ISHFT(1L,tests-1), /PRESERVE_TYPE) ; mask is equal to 23 with tests=[1,2,3,5]
 
     ; Search the companion QC field for at least one of the tests to be tripped.
     ;  The result of the search is an array of indexes where at leat one of the 
     ;  'tests' have been set as true. If none of the tests were tripped a single 
-    ;  !NULL value is retuned.
+    ;  !NULL value is returned.
     index = WHERE(qc_direct_normal_broadband AND mask, /NULL)
 
     ; Replace direct normal broadband data values where the companion QC field 
@@ -50,18 +49,18 @@ To further explain the results, assume the data and companion QC fields are ten 
 
 To apply the mask for bits 1, 2, 3, and 5
 
-    > tests = [1, 2, 3, 5] 
-    > mask = TOTAL(ISHFT(1L,tests-1), /PRESERVE_TYPE)
-    > print, binary(mask)
-    > 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 1 1 1
-    > index = WHERE(qc_direct_normal_broadband AND mask, /NULL)
-    > print, index
-    > 0           1           2           3           8
+    tests = [1, 2, 3, 5] 
+    mask = TOTAL(ISHFT(1L,tests-1), /PRESERVE_TYPE)
+    print, binary(mask)
+      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 1 1 1
+    index = WHERE(qc_direct_normal_broadband AND mask, /NULL)
+    print, index
+      0           1           2           3           8
 
 Apply the mask to the direct normal broadband data
 
-    > direct_normal_broadband[index] = !Values.F_NAN
-    > print, direct_normal_broadband
-    > [NaN, NaN, NaN, NaN, 11.0, 20.0, 50.0, 110.0, NaN, 134.0]
+    direct_normal_broadband[index] = !Values.F_NAN
+    print, direct_normal_broadband
+      NaN  NaN  NaN  NaN  11.0  20.0  50.0  110.0  NaN  134.0
 
-If a different set of tests were desired the only part that needs to change is 'tests', the rest of the code is independent of datastream or analysis. This will also work with multi-dimensional data variables.
+If a different set of tests were desired the only part that needs to change is the 'tests' array, the rest of the code is independent of datastream or analysis. This also works with multi-dimensional data variables.
