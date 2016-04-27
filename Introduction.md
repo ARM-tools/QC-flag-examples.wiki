@@ -33,3 +33,5 @@ For example, this is the direct_normal_broadband and qc_direct_normal_broadband 
 
 To use the tests decide which tests are relevant to the analysis and are to be used for masking data from analysis.
 
+Next choose the example code from the [language you use](https://github.com/ARM-tools/QC-flag-examples/wiki#examples-in-various-languages). 
+
