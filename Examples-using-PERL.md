@@ -50,7 +50,7 @@ To apply the mask for bits 1, 2, 3 and 5
     @tests = (1,2,3,5); 
     $mask = 0;
     foreach $test (@tests){$mask = $mask + (1 << $test-1)}
-    print sprintf ("%b\n\n",$mask);
+    print sprintf ("%b\n",$mask);
       10111
     for ($ii=0; $ii<=$#direct_normal_broadband; $ii++){
       $direct_normal_broadband[$ii] = "NaN"+1. if (($qc_direct_normal_broadband[$ii] & $mask) != 0); 
