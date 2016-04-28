@@ -6,6 +6,6 @@ Each datastream describes the tests performed on the data values in the netCDF h
 
 For example, the direct normal broadband companion quality control has [six tests performed on the data](https://github.com/ARM-tools/QC-flag-examples/wiki/direct-normal-broadband). Each bit is described with a description attribute (i.e. qc_direct_normal_broadband:bit_1_description) describing the test associated with each bit. If a value meets the test criteria, that bit will be set. 
 
-To use the companion field QC tests decide which tests are relevant to your analysis and are to be used for masking data from analysis.
+To use the companion field QC decide which tests are relevant to your analysis and will be used for masking data from analysis.
 
 Next, choose the example code from the [language you use](https://github.com/ARM-tools/QC-flag-examples/wiki#examples-in-various-languages). 
