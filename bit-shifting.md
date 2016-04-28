@@ -46,5 +46,4 @@ If we printed the number 23 in binary it will indicate bits 1,2,3,5 are set.
 
    010 111 = mask
 
-This _mask_ number contains the test we want to use and using bit-wise operations the operation is very efficient.
-
+This _mask_ number contains the test we want to use and using [binary manipulation](https://github.com/ARM-tools/QC-flag-examples/wiki/binary-manipulation) the operation is very efficient.
