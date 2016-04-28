@@ -2,12 +2,12 @@ If you're reading this page you are not happy with just getting the code to work
 
 Binary is the representation of a number in base-2 (0,1). Typically numbers are represented in base-10 (0,1,2,...,9) and need to be converted from base-10 to base-2 for use with computers. The use of base-2 values with companion quality control fields is to use the number as a binary statement of true/false. Therefore, it is best to not think of the number of powers of 2. That will just lead to confusion.
 
-The code examples use bit-shifting routines that are not intuitive. This page uses pseudo-code so check your language for exact names.
+The code examples use bit-shifting routines that are not intuitive. This page uses pseudo-code so check your language for exact syntax.
 
     tests = [1, 2, 3, 5]
     mask = Sum( LeftShift(1, tests-1) )
 
-This is a very condensed amount of code so let's take it step by step. First we list the test we want to set, [1, 2, 3, 5]. We can think of tests and bits interchangeably. 
+This is a very condensed amount of code so let's take it step by step. First we list the test we want to set, [1, 2, 3, 5]. We can think of tests and bits interchangeably. To help, here are the first 16 base-10 numbers listed in base-2.
 
     base-10 | base-2 
     -----------------
