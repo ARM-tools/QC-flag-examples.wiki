@@ -51,3 +51,6 @@ If we printed the number 23 in binary it will indicate bits 1,2,3,5 are set.
    010 111 = mask
 
 This _mask_ number contains the test we want to use and using [binary manipulation](https://github.com/ARM-tools/QC-flag-examples/wiki/binary-manipulation) the operation is very efficient.
+
+For many languages you can just create the mask in binary directly, without resorting to any bit-shifting logic.
+So in python, just set mask='0b010111' and you're done! 
