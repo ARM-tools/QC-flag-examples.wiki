@@ -28,4 +28,4 @@ For example:
 
 have no tests tripped in common. The returned value is 0.
 
-Once again we can use vector processing to most of the work for us with a single line of code. By AND'ng our single _mask_ value with the vector of our companion QC field we will test if any of the tests have been tripped. A value of 0 indicates none of the tests were tripped while a value other than zero indicates at least one of the tests were tripped. 
+Once again we can use vector processing to perform most of the work for us with a single line of code. By AND'ng our single _mask_ value with the vector of our companion QC field we will indicate if any of the tests has been tripped. A value of 0 indicates none of the tests were tripped while a value other than zero indicates at least one of the tests were tripped. The code examples take advantage of the native method for using vector processing to search for where the comparison is not 0 and then setting the corresponding data value to NaN.
