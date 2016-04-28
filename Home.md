@@ -12,5 +12,6 @@
 
 # More detailed description of what is going on in the code
 * [binary manipulation](https://github.com/ARM-tools/QC-flag-examples/wiki/binary-manipulation)
+* [bit shifting](https://github.com/ARM-tools/QC-flag-examples/wiki/bit-shifting)
 
 # Appendices
