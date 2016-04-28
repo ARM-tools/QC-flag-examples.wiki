@@ -1,4 +1,4 @@
-For the purpose of bit-packing quality control tests, each position is a test. As an example, the number 37 in decimal is _000100101_ while 35 is _000100011_. Therefore, the number 37 represents tests 1, 3 and 6 tripped, while 35 represents tests 1, 2 and 6 tripped.
+For the purpose of bit-packing quality control tests, each position is a test. As an example, the number 37 in binary is _000100101_ while 35 is _000100011_. Therefore, the number 37 represents tests 1, 3 and 6 tripped, while 35 represents tests 1, 2 and 6 tripped.
 
 The use of binary for storing which tests were tripped has the added benefit of using the standard tools in any language to perform fast and efficient use of the information to filter data. First lets describe how _000100101_ indicates tests 1, 3 and 6.
 
@@ -16,7 +16,7 @@ Using the two binary numbers we've been talking about we can see where the two n
              -----------
     result = 000 100 001
 
-This result indicate that test 1 and 6 are set in both numbers. Test 3 was set in the first number (37) but not in the second (35). This is "AND'ing" the two numbers. So if we are interested in knowing when test 1, 3 or 6 are tripped all we need to do is create a mask number that has test 1,3 and 6 set (37) then AND it with the data. Typically the AND operator will rreturn0 if none of the test match otherwise a bit-packed number of all the tests that match. 
+This result indicate that test 1 and 6 are set in both numbers. Test 3 was set in the first number (37) but not in the second (35). This is "AND'ing" the two numbers. So if we are interested in knowing when test 1, 3 or 6 are tripped all we need to do is create a mask number that has test 1,3 and 6 set (37) then AND it with the data. Typically the AND operator will return 0 if none of the test match otherwise a bit-packed number of all the tests that match. 
 
 For example:
 
@@ -27,3 +27,5 @@ For example:
       0 = 000 000 000
 
 have no tests tripped in common. The returned value is 0.
+
+Once again we can use vector processing to most of the work for us with a single line of code. By AND'ng our single _mask_ value with the vector of our companion QC field we will test if any of the tests have been tripped. A value of 0 indicates none of the tests were tripped while a value other than zero indicates at least one of the tests were tripped. 
