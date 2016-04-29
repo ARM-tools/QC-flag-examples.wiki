@@ -1,3 +1,5 @@
+If a data variable has an accompanying quality control variable it will be prepended with 'qc_'. The quality control field is bit-packed with the tests performed listed in the attributes. Each test is described with an attribute name using the format bit\_#\_description and bit\_#\_assessment. The _assessment_ is the instrument mentor or translator catagoization of the severity of the test. For the purposes of understanding quality control variables, the words _test_ and _bit_ can be used interchangeably.
+
     float direct_normal_broadband(time) ;
       direct_normal_broadband:long_name = "Direct Normal Broadband Irradiance broadband scale applied" ;
       direct_normal_broadband:units = "W/m^2" ;
