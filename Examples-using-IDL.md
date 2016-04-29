@@ -1,6 +1,6 @@
 To use the tests first decide which tests are relevant to the analysis and are to be used for masking data from the analysis. [For this example](https://github.com/ARM-tools/QC-flag-examples/wiki/direct-normal-broadband), all tests with an assessment of "Bad" are chosen, except for test 4 which is not in use. The tests used are [1, 2, 3, 5]. Test 6 is described as "Indeterminate" and will not be part of the mask applied to the data.
 
-For this example, lets assume the data and companion QC fields are ten element arrays and equal to the values
+For this example, assume the data and companion QC fields are ten element arrays and equal to the values
 
     direct_normal_broadband = [10, 9, -1, -0.1, 11, 20, 50, 110, 12200, 134]
     qc_direct_normal_broadband = [16, 16, 3, 1, 0, 0, 0, 0, 4, 32]
@@ -12,10 +12,8 @@ Create an array of tests numbers to use in the mask to exclude values
 Create a single mask value summarizing all the tests from the 'tests' array.
 
     mask = TOTAL(ISHFT(1L,tests-1), /PRESERVE_TYPE) ; mask is equal to 23 with tests=[1,2,3,5]
-    print, mask, format='(b)'  ; print the number in binary representation
-                                 10111
 
-Search the companion QC field for at least one of the tests to be tripped. The result of the search is an array of indexes where at leat one of the 'tests' have been set as true. If none of the tests were tripped a single !NULL value is returned.
+Search the companion QC field for at least one of the tests to be tripped. The result of the search is an array of indexes where at leat one of the 'tests' has been set as true. If none of the tests were tripped a single !NULL value is returned.
 
     index = WHERE(qc_direct_normal_broadband AND mask, /NULL)
     print, index
