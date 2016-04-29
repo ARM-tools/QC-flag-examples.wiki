@@ -26,8 +26,8 @@ To apply the mask for bits 1, 2, 3, and 5
 
     tests = [1, 2, 3, 5] 
     mask = TOTAL(ISHFT(1L,tests-1), /PRESERVE_TYPE)
-    print, binary(mask)
-      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 1 1 1
+    print, mask, format='(b)'  ; print the number in binary representation
+                                 10111
     index = WHERE(qc_direct_normal_broadband AND mask, /NULL)
     print, index
       0           1           2           3           8
