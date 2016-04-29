@@ -26,4 +26,6 @@ Search the companion QC field for at least one of the tests to be tripped, and r
     print(direct_normal_broadband)
       [1] NaN NaN NaN NaN  11  20  50 110 NaN 134
 
-If a different set of tests were desired the only part that needs to change is 'tests', the rest of the code is independent of datastream or analysis. This will also work with multi-dimensional data variables.
+There you go, four lines of code and you're done! If a different set of tests were desired the only part that needs to change is 'tests', the rest of the code is independent of datastream or analysis. This will also work with multi-dimensional data variables.
+
+If you're interested in a descripiton using the bits directly you can find a description [here](https://github.com/ARM-tools/QC-flag-examples/wiki/Example-using-R-bits)
