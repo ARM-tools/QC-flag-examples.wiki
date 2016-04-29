@@ -11,7 +11,7 @@ Create an array of tests numbers to use in the mask to exclude values
 
 Create a single mask value summarizing all the tests from the 'tests' array.
 
-    mask = TOTAL(ISHFT(1L,tests-1), /PRESERVE_TYPE) ; mask is equal to 23 with tests=[1,2,3,5]
+    mask = TOTAL(ISHFT(1L,tests-1), /PRESERVE_TYPE) ; mask is equal to 23
 
 Search the companion QC field for at least one of the tests to be tripped. The result of the search is an array of indexes where at leat one of the 'tests' has been set as true. If none of the tests were tripped a single !NULL value is returned.
 
@@ -25,4 +25,4 @@ Replace direct normal broadband data values where the companion QC field indicat
     print, direct_normal_broadband
       NaN  NaN  NaN  NaN  11.0  20.0  50.0  110.0  NaN  134.0
 
-If a different set of tests were desired the only part that needs to change is the 'tests' array, the rest of the code is independent of datastream or analysis. This also works with multi-dimensional data variables.
+There you go, four lines of code and you're done. If a different set of tests were desired the only part that needs to change is the 'tests' array, the rest of the code is independent of datastream or analysis. This also works with multi-dimensional data variables.
