@@ -26,3 +26,5 @@ Replace direct normal broadband data values where the companion QC field indicat
       NaN  NaN  NaN  NaN  11.0  20.0  50.0  110.0  NaN  134.0
 
 There you go, four lines of code and you're done. If a different set of tests were desired the only part that needs to change is the 'tests' array, the rest of the code is independent of datastream or analysis. This also works with multi-dimensional data variables.
+
+If you're interested in a descripiton using the bits directly you can find a description [here](https://github.com/ARM-tools/QC-flag-examples/wiki/Example-using-IDL-bits)
