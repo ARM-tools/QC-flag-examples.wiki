@@ -7,8 +7,7 @@ For this example, assume the data and companion QC fields are ten element vector
 
 Create a single integer mask summarizing all the tests of interest
 
-    tests = "010111" 
-    mask_test <- strtoi(tests, base = 2)
+    mask_test <- strtoi("010111", base = 2)
 
 Search the companion QC field for at least one of the tests to be tripped, and replace those values with IEEE NaN value to exclude from further analysis. Could also use R 'NA' value.
 
