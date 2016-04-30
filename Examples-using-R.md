@@ -11,7 +11,7 @@ Create a vector of tests to use in the mask to exclude values
 
 Create a single integer mask summarizing all the tests of interest from the 'tests' vector.
 
-    mask_test = sum(bitwShiftL(1, tests-1)) # mask_test is equal to 23 with tests = 1,2,3,5
+    mask_test = sum(bitwShiftL(1, tests-1)) 
     print(intToBits(mask_test))
     # Note the integer to bits function returns the binary representation from left to 
     #   right vs. the standard notation of right to left.
