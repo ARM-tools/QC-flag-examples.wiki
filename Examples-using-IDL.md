@@ -11,7 +11,7 @@ Create an array of tests numbers to use in the mask to exclude values
 
 Create a single mask value summarizing all the tests from the 'tests' array.
 
-    mask = TOTAL(ISHFT(1L,tests-1), /PRESERVE_TYPE) ; mask is equal to 23
+    mask = TOTAL(ISHFT(1L,tests-1), /PRESERVE_TYPE) ;
 
 Search the companion QC field for at least one of the tests to be tripped. The result of the search is an array of indexes where at leat one of the 'tests' has been set as true. If none of the tests were tripped a single !NULL value is returned.
 
