@@ -53,7 +53,7 @@ This is not a single number representing all the bits, so we need to combine the
     This is mask in base-2 indicating bits 1,2,3,5 are set
       010111 = mask
 
-This _mask_ number contains the test we want to use and using [binary manipulation](https://github.com/ARM-tools/QC-flag-examples/wiki/binary-manipulation) the operation is very efficient.
+This _mask_ number contains the test we want to use and using [binary manipulation](binary-manipulation) the operation is very efficient.
 
 For many languages, you can just create the mask in binary directly, without resorting to any bit-shifting logic.
 So in python, just set mask='0b010111' and you're done.
