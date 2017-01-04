@@ -5,7 +5,7 @@
 * [Examples using IDL](Examples-using-IDL)
 * [Examples using R](Examples-using-R)
 * [Examples using Python 2](Examples-using-Python-2)
-* [Example using Python 2 with NumPy](Example-using-Python-2-with-NumPy)
+* [Example using Python 2 with NumPy](Examples-using-Python-2-with-NumPy)
 * [Examples using Python 3](Examples-using-Python-3)
 * [Examples using PERL](Examples-using-PERL)
 * [Examples using Matlab](Examples-using-Matlab)
