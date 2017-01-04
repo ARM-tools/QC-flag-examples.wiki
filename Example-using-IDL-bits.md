@@ -1,4 +1,4 @@
-To use the tests first decide which tests are relevant to the analysis and are to be used for masking data. [For this example](https://github.com/ARM-tools/QC-flag-examples/wiki/direct-normal-broadband), all tests with an assessment of "Bad" are chosen, except for test 4 which is not in use. The tests used are [1, 2, 3, 5]. Test 6 is described as "Indeterminate" and will not be part of the mask applied to the data.
+To use the tests first decide which tests are relevant to the analysis and are to be used for masking data. [For this example](direct-normal-broadband), all tests with an assessment of "Bad" are chosen, except for test 4 which is not in use. The tests used are [1, 2, 3, 5]. Test 6 is described as "Indeterminate" and will not be part of the mask applied to the data.
 
 For this example, assume the data and companion QC fields are ten element arrays and equal to the values
 
